@@ -7,7 +7,12 @@ const { handleBid } = require('./controllers/auctionController');
 require('dotenv').config();
 
 const app = express();
-app.use(cors());
+const CLIENT_URL = process.env.CLIENT_URL;
+
+app.use(cors({
+    origin: CLIENT_URL,
+    methods: ["GET", "POST"]
+}));
 app.use(express.json());
 
 const server = http.createServer(app);
