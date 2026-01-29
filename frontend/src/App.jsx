@@ -5,9 +5,9 @@ import AuctionCard from './components/AuctionCard';
 function App() {
   const [items, setItems] = useState([]);
   const [connected, setConnected] = useState(false);
-
+  const URL = import.meta.env.VITE_API_URL;
   useEffect(() => {
-    fetch('http://localhost:3478/items')
+    fetch(`${URL}/items`)
       .then(res => res.json())
       .then(data => setItems(data))
       .catch(err => console.error("API Error:", err));

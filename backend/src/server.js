@@ -4,6 +4,7 @@ const { Server } = require('socket.io');
 const cors = require('cors');
 const itemRoutes = require('./routes/items');
 const { handleBid } = require('./controllers/auctionController');
+require('dotenv').config();
 
 const app = express();
 app.use(cors());
